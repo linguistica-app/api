@@ -1,0 +1,22 @@
+kind: 'project'
+entrypoint: './src/main.tsp'
+output-dir: '{project-root}/typespec'
+emit:
+  - '@typespec/openapi3'
+  - '@typespec/http-server-js'
+  - '@typespec/http-client-js'
+  - '@typespec/json-schema'
+options:
+  '@typespec/openapi3':
+    emitter-output-dir: '{output-dir}/schema'
+    openapi-versions:
+      - 3.1.0
+  '@typespec/http-server-js':
+    emitter-output-dir: '{output-dir}/server'
+    express: true
+  '@typespec/http-client-js':
+    emmiter-output-dir: '{output-dir}/client'
+    package-name: '@linguistica/api-client'
+  '@typespec/json-schema':
+    emitter-output-dir: '{output-dir}/schema'
+    file-type: 'json'

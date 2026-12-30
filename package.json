@@ -1,0 +1,30 @@
+{
+	"name": "@linguistica/api",
+	"version": "1.0.0",
+	"type": "module",
+	"exports": {
+		".": "./",
+		"./schema/*.json": "./typespec/schema/*.json",
+		"./client": "./typespec/@typespec/http-client-js/src/index.ts",
+		"./server/*": "./typespec/server/src/*"
+	},
+	"scripts": {
+		"build": "tsp compile ."
+	},
+	"dependencies": {
+		"@typespec/compiler": "^1.19.0",
+		"@typespec/http": "^1.19.0",
+		"@typespec/http-client-js": "^0.16.5",
+		"@typespec/http-server-js": "0.58.0-alpha.30",
+		"@typespec/json-schema": "^1.19.0",
+		"@typespec/openapi3": "^1.19.0",
+		"@typespec/rest": "^0.89.0",
+		"@typespec/sse": "^0.89.0",
+		"@typespec/streams": "^0.89.0",
+		"@typespec/ts-http-runtime": "^0.3.11",
+		"uri-template": "^2.0.0"
+	},
+	"devDependencies": {
+		"change-case": "^5.4.4"
+	}
+}
