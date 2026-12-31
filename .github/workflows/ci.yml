@@ -23,6 +23,9 @@ jobs:
       - name: Install Dependencies
         run: pnpm ci
 
+      - name: Build
+        run: pnpm run build
+
       - name: Generate Documentation
         run: |
           mkdir -p docs
