@@ -1,0 +1,40 @@
+name: CI
+on: push
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+jobs:
+  ci:
+    name: Build and Generate Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PNPM and Node
+        uses: pnpm/setup@v3.2.0
+        with:
+          version: 12.31.0
+          runtime: node@26
+
+      - name: Install Dependencies
+        run: pnpm ci
+
+      - name: Generate Documentation
+        run: |
+          mkdir -p docs
+          pnx @redocly/cli build-docs ./typespec/schema/openapi.yaml -o ./docs/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Documentation Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5
